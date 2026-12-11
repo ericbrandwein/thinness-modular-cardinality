@@ -71,8 +71,8 @@
 \def\appendixname{Appendix}
 \usepackage{hyperref, varioref}
 \usepackage[capitalize,noabbrev]{cleveref}
-\usepackage[mathlines,pagewise]{lineno}
-\linenumbers
+% \usepackage[mathlines,pagewise]{lineno}
+% \linenumbers
 
 
 \theoremstyle{plain}
@@ -158,6 +158,7 @@
 %$\textsf{\footnotesize NP} \not\subseteq \textsf{\footnotesize coNP} / \textsf{\footnotesize poly}$
 \newcommand{\TODO}[1]{\textcolor{red}{[TODO: {#1}]}}
 \newcommand{\eric}[1]{\textcolor{blue}{[Eric: {#1}]}}
+\newcommand{\ig}[1]{\textcolor{yellow}{[Ignasi: {#1}]}}
 \newcommand{\flavia}[1]{\textcolor{purple}{[Flavia: {#1}]}}
 
 \newcommand{\defproblem}[3]{
@@ -290,7 +291,7 @@ The field of parameterized complexity focuses on finding fast algorithms for pro
 
 \paragraph{Our contribution.} Given the inherent hardness discussed above, a natural approach is to search for parameterized algorithms for the \textsc{Thinness} and \textsc{Simultaneous Interval Number} problems, which ask to find the value of the corresponding parameters for a given graph. Prior to this work, there were no known \FPT or even \XP algorithms for computing either of the two parameters.
 
-The most natural parameterizations to consider for \textsc{Thinness} and \textsc{Simultaneous Interval Number} would arguably be the ones by solution size---meaning, parameterized by $t$ and $d$, respectively. As recognizing 2-thin graphs is \NP-hard \ig{missing reference for this result}, it is unlikely for there to exist an \XP algorithm for \textsc{Thinness} parameterized by $t$. On the other hand, the existence of such an algorithm for \textsc{Simultaneous Interval Number} parameterized by $d$ is open, but this seems difficult to obtain. We thus focus instead on parameterizing the problems by other relatively natural parameters based on partitions of the input graph into modules.
+The most natural parameterizations to consider for \textsc{Thinness} and \textsc{Simultaneous Interval Number} would arguably be the ones by solution size---meaning, parameterized by $t$ and $d$, respectively. As recognizing 2-thin graphs is \NP-hard~\citep{two-thin-np-complete}\ig{missing reference for this result}\eric{It was referenced before, I'll reference it again}, it is unlikely for there to exist an \XP algorithm for \textsc{Thinness} parameterized by $t$. On the other hand, the existence of such an algorithm for \textsc{Simultaneous Interval Number} parameterized by $d$ is open, but this seems difficult to obtain. We thus focus instead on parameterizing the problems by other relatively natural parameters based on partitions of the input graph into modules.
 
 The concept of \emph{$\G$-modular cardinality} of a graph $G$ for a fixed graph class $\G$ was introduced by~\citet{modular-partitions-MFCS23} as the minimum number of parts in a partition of $V(G)$ into \emph{modules}, each inducing a graph in the class $\G$. A \emph{module} is a subset of vertices in a graph with the same neighborhood outside the set. In their article, Lafond and Luo study the complexity of domination problems parameterized by the $\G$-modular cardinality for some classes $\G$, and they use their results to show that some of these problems are $W[1]$-hard when parameterized by the clique-width, the modular-width, and other parameters. Additionally, positive results for problems parameterized by the $\G$-modular cardinality imply positive results when parameterized by the neighborhood diversity, the twin-cover number, and the vertex cover number. We will be focusing on the parameterizations by the $\cluster$-modular cardinality and the $\interval$-modular cardinality, where $\cluster$ is the class of disjoint unions of complete graphs, and $\interval$ is the class of interval graphs. 
 
