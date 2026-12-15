@@ -1,4 +1,4 @@
-SOURCES = main.tex *.bib img/
+SOURCES = *.tex *.bib img/
 
 submission: $(SOURCES)
 	zip submission.zip -r $(SOURCES)
